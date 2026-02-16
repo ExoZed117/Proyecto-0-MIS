@@ -1,92 +1,49 @@
-// src/components/QRCard.jsx
 import { QRCodeSVG } from "qrcode.react";
+import "./QRCard.css";
 
-export default function QRCard({ paciente }) {
+export default function QRCard({ paciente, alCerrar }) {
+  if (!paciente) return null;
 
-  const imprimir = () => {
-    window.print();
-  };
+  const imprimir = () => window.print();
 
   return (
-    <div style={styles.wrapper}>
-      <div style={styles.card} id="qr-card">
-        <div style={styles.header}>
-          <span style={styles.emoji}>🏥</span>
-          <span style={styles.titulo}>MediQR</span>
+    <div className="modal-overlay" onClick={alCerrar}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <button className="btn-cerrar" onClick={alCerrar}>&times;</button>
+        
+        <div className="qr-printable-card" id="qr-card">
+          <header className="qr-header-minimal">
+            <h2 className="qr-titulo-card">MEDIQR SYSTEM</h2>
+            <div className="badge-uso">Identificación Clínica</div>
+          </header>
+
+          <QRCodeSVG
+            value={paciente.id}
+            size={180}
+            level="H"
+            includeMargin={true}
+            // Mantenemos el QR limpio y profesional
+          />
+
+          <div className="qr-info-text">
+            <p className="qr-nombre">{paciente.personalInfo?.fullName}</p>
+            <p style={{ fontSize: "14px" }}>
+              GRUPO SANGUÍNEO: <span className="qr-sangre-label">{paciente.personalInfo?.bloodType}</span>
+            </p>
+            <p style={{ fontSize: "12px", color: "#64748b", fontFamily: "monospace" }}>
+              ID: {paciente.personalInfo?.idNumber}
+            </p>
+          </div>
+          
+          <footer style={{ borderTop: "1px solid #e2e8f0", marginTop: "15px", paddingTop: "10px", fontSize: "9px", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "1px" }}>
+            Acceso restringido a personal médico
+          </footer>
         </div>
 
-        <QRCodeSVG
-          value={paciente.id}
-          size={200}
-          level="H"
-          includeMargin={true}
-        />
-
-        <div style={styles.info}>
-          <p style={styles.nombre}>{paciente.personalInfo.fullName}</p>
-          <p style={styles.sangre}>
-            Tipo de Sangre:{" "}
-            <strong style={{ color: "#d32f2f" }}>
-              {paciente.personalInfo.bloodType}
-            </strong>
-          </p>
-          <p style={styles.ci}>CI: {paciente.personalInfo.idNumber}</p>
-        </div>
-
-        <p style={styles.instruccion}>
-          Escanea este QR en caso de emergencia
-        </p>
+        <button onClick={imprimir} className="btn-imprimir">
+          Generar Reporte Imprimible
+        </button>
       </div>
-
-      <button onClick={imprimir} style={styles.boton}>
-        🖨️ Imprimir QR
-      </button>
     </div>
   );
 }
-
-const styles = {
-  wrapper: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 16,
-  },
-  card: {
-    backgroundColor: "#fff",
-    border: "2px solid #d32f2f",
-    borderRadius: 12,
-    padding: 24,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 8,
-    width: 280,
-    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-  },
-  header: { display: "flex", alignItems: "center", gap: 8 },
-  emoji: { fontSize: 28 },
-  titulo: { fontSize: 22, fontWeight: "bold", color: "#d32f2f" },
-  info: { textAlign: "center" },
-  nombre: { fontSize: 16, fontWeight: "bold", margin: "4px 0" },
-  sangre: { fontSize: 15, margin: "4px 0" },
-  ci: { fontSize: 14, color: "#666", margin: "4px 0" },
-  instruccion: {
-    fontSize: 12,
-    color: "#999",
-    textAlign: "center",
-    borderTop: "1px solid #eee",
-    paddingTop: 8,
-    marginTop: 4,
-  },
-  boton: {
-    backgroundColor: "#d32f2f",
-    color: "#fff",
-    border: "none",
-    padding: "10px 24px",
-    borderRadius: 8,
-    fontSize: 15,
-    cursor: "pointer",
-    fontWeight: "bold",
-  },
-};

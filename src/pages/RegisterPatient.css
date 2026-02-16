@@ -1,0 +1,189 @@
+/* src/pages/RegisterPatient.css */
+
+.reg-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.reg-titulo {
+  color: var(--text-main);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reg-seccion {
+  /* Efecto de cristal iOS */
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 35px;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.seccion-titulo {
+  color: var(--text-main);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reg-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 500;
+}
+
+/* INPUTS ESTILO GLASS */
+.reg-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.reg-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+}
+
+.btn-guardar-main {
+  width: 100%;
+  background: var(--primary);
+  color: #020617;
+  padding: 18px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none; /* Esto quita el borde gris del sistema */
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(34, 211, 238, 0.2);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-guardar-main:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 15px 30px rgba(34, 211, 238, 0.3);
+}
+
+.btn-guardar-main:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-guardar-main:active {
+  transform: scale(0.98);
+}
+
+/* LÓGICA DE LISTAS (TAGS Y CONTACTOS) */
+.reg-fila-input {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-agregar-lista {
+  background: var(--primary);
+  color: #020617;
+  border: none;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.reg-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reg-tag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.btn-tag-x {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.contacto-card-form {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.btn-eliminar-contacto {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.btn-añadir-fila {
+  background: none;
+  border: 2px dashed var(--border);
+  color: var(--primary);
+  padding: 14px;
+  border-radius: 14px;
+  width: 100%;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-añadir-fila:hover {
+  background: rgba(34, 211, 238, 0.05);
+  border-color: var(--primary);
+}
+
+.btn-volver {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.btn-volver:hover {
+  color: var(--text-main);
+}

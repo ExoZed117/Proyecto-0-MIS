@@ -1,0 +1,167 @@
+/* src/pages/Home.css */
+
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-titulo {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* BOTONES ESTILO APPLE */
+.btn-nuevo {
+  background: var(--primary);
+  color: #020617;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+}
+
+.btn-nuevo:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.1);
+}
+
+.btn-dashboard {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  margin-right: 12px;
+  backdrop-filter: blur(5px);
+}
+
+/* GRID Y TARJETAS */
+.pacientes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.paciente-card {
+  background: var(--bg-card);
+  /* EL EFECTO DE CRISTAL */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border: 1px solid var(--border);
+  border-radius: 28px; /* Bordes redondeados iOS */
+  padding: 26px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+}
+
+.paciente-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.badge-sangre {
+  background: var(--primary);
+  color: #020617;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.paciente-nombre {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.paciente-ci {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.condiciones-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.tag-condicion {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+/* ACCIONES */
+.acciones-container {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-qr {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.btn-qr:hover {
+  background: var(--primary);
+  color: #020617;
+}
+
+.btn-eliminar {
+  background: rgba(239, 68, 68, 0.1);
+  border: none;
+  color: #ff6b6b;
+  padding: 10px 15px;
+  border-radius: 12px;
+}
+
+.btn-eliminar:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.qr-desplegado {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 22px;
+  display: flex;
+  justify-content: center;
+}
